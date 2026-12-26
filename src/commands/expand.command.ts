@@ -41,6 +41,10 @@ export async function handleExpandCommand(
         return
     }
 
+    const session = await vscode.authentication.getSession('testgenai', [], {
+        createIfNone: true,
+    })
+
     const config = ConfigService.getConfig()
     statusBar.showWorking('Expanding test suite...')
     log(`Expanding test suite for ${parsed.name} with min-coverage ${config.minCoverage}%...`)
@@ -63,7 +67,8 @@ export async function handleExpandCommand(
                     if (chunk.includes('Expanding')) {
                         progress.report({ message: 'Synthesizing targeted expansion tests...' })
                     }
-                }
+                },
+                session?.accessToken
             )
 
             if (result.success && result.specPath) {

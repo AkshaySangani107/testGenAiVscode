@@ -12,7 +12,7 @@ export class ConfigService {
         const config = vscode.workspace.getConfiguration('testgenai')
 
         return {
-            backendUrl: config.get<string>('backendUrl', 'http://localhost:3000'),
+            backendUrl: config.get<string>('backendUrl', 'https://testgenai-backend-1439.onrender.com'),
             minCoverage: config.get<number>('minCoverage', 75),
             showDiffBeforeSaving: config.get<boolean>('showDiffBeforeSaving', true),
             autoSaveAccepted: config.get<boolean>('autoSaveAccepted', false),
