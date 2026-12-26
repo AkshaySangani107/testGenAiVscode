@@ -54,6 +54,18 @@
         "title": "TestGenAI: Inspect Coverage Gaps",
         "category": "TestGenAI",
         "icon": "$(search)"
+      },
+      {
+        "command": "testgenai.signIn",
+        "title": "TestGenAI: Sign In",
+        "category": "TestGenAI",
+        "icon": "$(account)"
+      },
+      {
+        "command": "testgenai.signOut",
+        "title": "TestGenAI: Sign Out",
+        "category": "TestGenAI",
+        "icon": "$(sign-out)"
       }
     ],
     "menus": {
@@ -104,7 +116,7 @@
       "properties": {
         "testgenai.backendUrl": {
           "type": "string",
-          "default": "http://localhost:3000",
+          "default": "https://testgenai-backend-1439.onrender.com",
           "description": "TestGenAI NestJS backend API URL"
         },
         "testgenai.minCoverage": {
