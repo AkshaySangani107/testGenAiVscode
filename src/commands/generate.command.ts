@@ -48,6 +48,10 @@ export async function handleGenerateCommand(
         return
     }
 
+    const session = await vscode.authentication.getSession('testgenai', [], {
+        createIfNone: true,
+    })
+
     const fileName = path.basename(filePath)
     log(`Backend online. Initiating test generation loop for ${fileName}...`)
 
@@ -74,7 +78,8 @@ export async function handleGenerateCommand(
                     } else if (chunk.includes('Expanding')) {
                         progress.report({ message: 'Closing coverage gaps...' })
                     }
-                }
+                },
+                session?.accessToken
             )
 
             if (result.success && result.specPath) {

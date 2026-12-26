@@ -20,7 +20,7 @@ export class BackendClient {
             try {
                 const url = new URL(`${apiUrl}/health`)
                 const client = url.protocol === 'https:' ? https : http
-                const req = client.get(url, { timeout: 4000 }, (res) => {
+                const req = client.get(url, { timeout: 45000 }, (res) => {
                     resolve(res.statusCode === 200)
                 })
                 req.on('error', () => resolve(false))
@@ -39,7 +39,8 @@ export class BackendClient {
         apiUrl: string,
         minCoverage: number,
         expand = false,
-        onProgress?: (data: string) => void
+        onProgress?: (data: string) => void,
+        authToken?: string
     ): Promise<GenerationOutput> {
         return new Promise((resolve) => {
             const expandFlag = expand ? '-e' : ''
@@ -66,7 +67,11 @@ export class BackendClient {
 
             const child = exec(command, {
                 cwd: path.dirname(sourceFilePath),
-                env: { ...process.env, PATH: extendedPath }
+                env: {
+                    ...process.env,
+                    PATH: extendedPath,
+                    ...(authToken ? { TESTGENAI_AUTH_TOKEN: authToken } : {}),
+                }
             })
 
             let fullOutput = ''
