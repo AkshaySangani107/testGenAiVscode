@@ -1,0 +1,59 @@
+name: Publish TestGenAI VS Code Extension
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    name: Build, Release VSIX & Publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compile extension
+        run: npm run build
+
+      - name: Package VSIX
+        id: package
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          npx --yes @vscode/vsce package
+          VSIX_FILE="testgenai-vscode-${VERSION}.vsix"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "vsix=${VSIX_FILE}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.package.outputs.version }}
+          name: TestGenAI VS Code v${{ steps.package.outputs.version }}
+          files: ${{ steps.package.outputs.vsix }}
+          generate_release_notes: true
+
+      - name: Publish to VS Code Marketplace
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: |
+          if [ -z "$VSCE_PAT" ]; then
+            echo "VSCE_PAT secret is not set — skipping Marketplace publish (GitHub Release VSIX created)."
+            exit 0
+          fi
+          npx --yes @vscode/vsce publish --packagePath "${{ steps.package.outputs.vsix }}" -p "$VSCE_PAT" --skip-duplicate

@@ -32,7 +32,7 @@ jobs:
         run: npm run build
 
       - name: Package VSIX
-        run: npx --yes @vscode/vsce package --allow-star-activation
+        run: npx --yes @vscode/vsce package
 
       - name: Upload VSIX artifact
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
