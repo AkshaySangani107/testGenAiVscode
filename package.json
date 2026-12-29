@@ -3,10 +3,15 @@
   "displayName": "TestGenAI — AI Unit Test Generator",
   "description": "Autonomous AI-powered NestJS & TypeScript unit test generation, evaluation, and coverage expansion directly in VS Code.",
   "version": "1.0.0",
+  "license": "MIT",
   "publisher": "testgenai",
   "repository": {
     "type": "git",
-    "url": "https://github.com/AkshaySangani107/testGenAi"
+    "url": "https://github.com/AkshaySangani107/testGenAiVscode"
+  },
+  "homepage": "https://github.com/AkshaySangani107/testGenAiVscode#readme",
+  "bugs": {
+    "url": "https://github.com/AkshaySangani107/testGenAiVscode/issues"
   },
   "engines": {
     "vscode": "^1.80.0"
@@ -25,10 +30,12 @@
   ],
   "main": "./dist/extension.js",
   "activationEvents": [
-    "*",
     "onCommand:testgenai.generateCurrentFile",
     "onCommand:testgenai.expandCoverage",
-    "onCommand:testgenai.inspectGaps"
+    "onCommand:testgenai.inspectGaps",
+    "onCommand:testgenai.signIn",
+    "onCommand:testgenai.signOut",
+    "onAuthenticationRequest:testgenai"
   ],
   "scripts": {
     "vscode:prepublish": "npm run build",

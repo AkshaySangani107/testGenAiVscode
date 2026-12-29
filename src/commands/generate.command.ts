@@ -39,7 +39,7 @@ export async function handleGenerateCommand(
         statusBar.showError('Backend Offline')
         log(`Error: Backend is offline at ${config.backendUrl}`)
         const action = await vscode.window.showErrorMessage(
-            `TestGenAI backend is offline at ${config.backendUrl}. Please start it with 'npm run start:dev'.`,
+            `Could not reach TestGenAI backend at ${config.backendUrl}. Check your internet connection or TestGenAI settings.`,
             'Open Settings'
         )
         if (action === 'Open Settings') {
